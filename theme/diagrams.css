@@ -1,0 +1,49 @@
+:root {
+    --content-max-width: 1080px;
+}
+
+.content .table-wrapper {
+    margin: 1.25rem 0;
+}
+
+.content table {
+    width: 100%;
+    font-size: 0.94em;
+    line-height: 1.5;
+}
+
+.content table th,
+.content table td {
+    padding: 10px 14px;
+    vertical-align: top;
+    text-align: left;
+}
+
+.content table code {
+    font-size: 0.86em;
+    overflow-wrap: anywhere;
+}
+
+.content img[src*="flowchart-"],
+.content img[src$=".svg"] {
+    display: block;
+    margin: 1.25rem auto;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+html.light .content img[src*="flowchart-"],
+html.rust .content img[src*="flowchart-"] {
+    border: 1px solid #d8e1ea;
+}
+
+html.navy .content img[src*="flowchart-"],
+html.coal .content img[src*="flowchart-"],
+html.ayu .content img[src*="flowchart-"],
+html.navy .content img[src$=".svg"],
+html.coal .content img[src$=".svg"],
+html.ayu .content img[src$=".svg"] {
+    filter: invert(0.89) hue-rotate(180deg) saturate(1.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}

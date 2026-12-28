@@ -1,0 +1,13 @@
+[book]
+title = "IBS Documentation and Manual"
+description = "A practical guide for IBSWeb users and administrators."
+language = "en"
+src = "src"
+
+[build]
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-css = ["theme/diagrams.css"]

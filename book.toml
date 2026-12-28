@@ -11,3 +11,5 @@ create-missing = false
 default-theme = "light"
 preferred-dark-theme = "navy"
 additional-css = ["theme/diagrams.css"]
+git-repository-url = "https://github.com/Sophistiqq/IBSWeb-Docs"
+edit-url-template = "https://github.com/Sophistiqq/IBSWeb-Docs/edit/main/{path}"

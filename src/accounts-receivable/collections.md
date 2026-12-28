@@ -11,12 +11,12 @@ collects withholding tax certificates, and tracks funds through deposit, bounced
 
 Open **A. Receivable → Collection Receipt** and choose the applicable option:
 
-| Collection mode | Navigation | When to use |
+| Collection mode | Menu path | When to use |
 |---|---|---|
-| **Single Sales** | For Sales<br>↓<br>New (Single Collection) | Customer pays one posted Sales Invoice |
-| **Multiple Sales** | For Sales<br>↓<br>New (Multiple Collection) | Customer pays several Sales Invoices on one receipt |
-| **Single Service** | For Service<br>↓<br>New (Single Collection) | Customer pays one posted Service Invoice |
-| **Multiple Service** | For Service<br>↓<br>New (Multiple Collection) | Customer pays several Service Invoices on one receipt |
+| **Single Sales** | **For Sales** › New (Single Collection) | Customer pays one posted Sales Invoice |
+| **Multiple Sales** | **For Sales** › New (Multiple Collection) | Customer pays several Sales Invoices on one receipt |
+| **Single Service** | **For Service** › New (Single Collection) | Customer pays one posted Service Invoice |
+| **Multiple Service** | **For Service** › New (Multiple Collection) | Customer pays several Service Invoices on one receipt |
 
 ## 2. Create a Collection Receipt
 

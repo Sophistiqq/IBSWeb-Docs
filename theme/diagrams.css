@@ -9,7 +9,7 @@
 .content table {
     width: 100%;
     font-size: 0.94em;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 .content table th,
@@ -19,15 +19,41 @@
     text-align: left;
 }
 
+html.light .content table thead,
+html.rust .content table thead {
+    background-color: #244d87;
+    color: #ffffff;
+}
+
+html.light .content table thead tr,
+html.rust .content table thead tr,
+html.light .content table thead th,
+html.rust .content table thead th {
+    border-color: #1d3f6e;
+    color: #ffffff;
+}
+
 .content table code {
     font-size: 0.86em;
     overflow-wrap: anywhere;
+}
+
+.content p:has(> a > img[src$=".svg"]),
+.content p:has(> img[src$=".svg"]) {
+    text-align: center;
+}
+
+.content p:has(> a > img[src$=".svg"]) > a {
+    display: inline-block;
+    max-width: 100%;
 }
 
 .content img[src$=".svg"] {
     display: block;
     margin: 1.25rem auto;
     max-width: 100%;
+    max-height: 82vh;
+    width: auto;
     height: auto;
     border-radius: 12px;
 }
@@ -43,4 +69,81 @@ html.coal .content img[src$=".svg"],
 html.ayu .content img[src$=".svg"] {
     filter: invert(0.89) hue-rotate(180deg) saturate(1.1);
     border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media print {
+    @page {
+        margin: 0.55in;
+    }
+
+    .content {
+        font-size: 10.5pt;
+        line-height: 1.45;
+    }
+
+    .content h1,
+    .content h2,
+    .content h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .content p:has(> a > img[src$=".svg"]),
+    .content p:has(> img[src$=".svg"]) {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin: 0.35rem 0 !important;
+    }
+
+    .content img[src$=".svg"] {
+        max-height: 7.2in !important;
+        max-width: 100% !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0.35rem auto !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        filter: none !important;
+        border: none !important;
+        background: transparent !important;
+        border-radius: 0 !important;
+    }
+
+    .content p:has(> a > img[src$=".svg"]) + p:has(> em:only-child) {
+        display: none !important;
+    }
+
+    .content .table-wrapper {
+        overflow: visible !important;
+        margin: 0.75rem 0;
+    }
+
+    .content table {
+        font-size: 9pt;
+        line-height: 1.4;
+        break-inside: auto;
+    }
+
+    .content thead {
+        display: table-header-group;
+        background-color: #244d87 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .content thead th {
+        color: #ffffff !important;
+        border-color: #1d3f6e !important;
+    }
+
+    .content tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .content table th,
+    .content table td {
+        padding: 6px 9px;
+    }
 }

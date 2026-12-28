@@ -1,70 +1,163 @@
 # General Ledger (GL)
 
 Every accounting entry in **IBS** lives in a single General Ledger. There is no separate journal per module—each posted
-operational document writes balanced debit and credit lines directly to the General Ledger inside the same step that
-posts the document.
+operational document writes balanced debit and credit lines directly to the General Ledger in the same step that posts
+the document.
 
 ## Anatomy of a General Ledger entry
 
 | Field | Purpose |
 |---|---|
-| **Date** | Accounting date assigned by the source module (delivery, lifting, posting, clearing, or service-period date) |
-| **Reference** | Source document number (DR#, SV#, RR#, CR#, PR#, DM#, CM#, CV#, or JV#) grouping all lines of one transaction |
-| **Account No. & Title** | Chart of Accounts number and title copied at posting time (renaming an account later does not alter historical rows) |
-| **Debit / Credit** | Amount (up to 4 decimal places); total debits must equal total credits or posting fails |
-| **Description** | Human-readable narration (for example, *"Receipt of Goods"* or *"Reversal of '...'"*) |
-| **Module** | Source category (Sales, Purchase, Disbursement, Collection, Debit Memo, Credit Memo, or Journal) |
-| **Sub-Account** | Optional Customer, Supplier, Bank Account, or Company dimension powering Subsidiary Ledgers |
-| **Counterparty** | The other party displayed on General Ledger reports and exports |
+| **Date** | Accounting date assigned by the module (delivery, lifting, posting, clearing, or service-period date) |
+| **Reference** | Source document number (DR#, SV#, RR#, CR#, PR#, DM#, CM#, CV#, or JV#) grouping all lines of one document |
+| **Account No. & Title** | Chart of Accounts account number and title copied at posting time |
+| **Debit / Credit** | Line amounts (up to 4 decimal places); exactly one side is non-zero per line |
+| **Description** | Human-readable narration (for example, *"Receipt of Goods"* or *"Collection of Receivable"*) |
+| **Module** | Which module created the entry (Sales, Purchase, Disbursement, Collection, Debit Memo, Credit Memo, or Journal) |
+| **Sub-Account** | Optional Customer, Supplier, Bank Account, or Company tag powering Subsidiary Ledger reports |
+| **Counterparty** | The other party associated with the entry, shown on General Ledger reports and exports |
 
-See [Chart of Accounts](chart-of-accounts.md) for the complete list of account numbers and official titles used below.
+## How entries get written
 
-## When each document posts to the General Ledger
+When a document is posted, IBS:
 
-### Accounts Receivable triggers
+1. Looks up the official account titles from the **Chart of Accounts** master file using their fixed account numbers
+   (such as `101010100` Cash in Bank, `101020100` AR–Trade, `201010100` AP–Trade, and `101060200` Input VAT).
+2. Creates one General Ledger row per debit line and one row per credit line.
+3. Runs a **balance check**—total debits must equal total credits, otherwise posting is rejected.
+4. Saves all GL lines together with the document status change in one transaction.
 
-| Document & Event | GL Date | Debit | Credit | Conditions / Notes |
-|---|---|---|---|---|
-| **COS**<br>Create / Approve | — | *(No GL written)* | *(No GL written)* | Price or commission changes adjust delivered DRs |
-| **Delivery Receipt**<br>Mark As Delivered (Sale) | Delivery Date | `101020100` AR-Trade Receivable<br>`101020200` AR-Trade - CWT<br>`101020300` AR-Trade - CWVAT | `401010100–401010400` Sales (by product)<br>`201030100` Vat - Output | Customer sub-account on AR (including COD); CWT, CWVAT, and VAT if applicable |
-| **Delivery Receipt**<br>Mark As Delivered (COGS) | Delivery Date | `501010100–501010400` COGS (by product) | `101040100–101040400` Inventory (by product) | Net of VAT cost |
-| **Delivery Receipt**<br>Mark As Delivered (Freight / ECC) | Delivery Date | `502010100–502010400` COGS - Freight<br>`101060200` Vat - Input | `201010300` AP - Hauling Payable<br>`201030210–201030250` EWT Payable | Only if DR carries freight or ECC; Input VAT if hauler is vatable; EWT if withheld |
-| **Delivery Receipt**<br>Mark As Delivered (Commission) | Delivery Date | `503010100–503010400` COGS - Commission | `201010200` AP - Commission Payable<br>`201030210–201030250` EWT Payable | Only if COS has a commissionee; EWT if withheld |
-| **Sales Invoice**<br>Post | — | *(No GL written)* | *(No GL written)* | DR already posted sales and cost; SI marks the DR Invoiced |
-| **Service Invoice**<br>Post (Current / Past Period) | Service Period | `101020100` AR-Trade Receivable<br>`101020200` AR-Trade - CWT<br>`101020300` AR-Trade - CWVAT | Service Current Revenue account<br>`201030100` Vat - Output | Customer sub-account on AR; VAT, EWT, and 5% WVAT if applicable |
-| **Service Invoice**<br>Post (Future Period) | Posting Date<br>↓<br>Future Period | **Today:** AR-Trade (+ CWT / CWVAT)<br>↓<br>**Future:** Unearned Service Income | **Today:** Unearned Service Income + Output VAT<br>↓<br>**Future:** Current Service Revenue | Automatically defers income until the future service period |
-| **Service Invoice**<br>Transaction Fee — Post | Month-end of orig. entries | Mirror reversal of all original DR + RR rows | Mirror reversal of all original DR + RR rows | Followed by exempt Service Revenue entry |
-| **Collection Receipt**<br>Post | Posting Date | `101010100` Cash in Bank (general)<br>`101060400` Creditable Withholding Tax<br>`101060600` Creditable Withholding Vat - Input | `101020100` AR-Trade Receivable<br>`101020200` AR-Trade - CWT<br>`101020300` AR-Trade - CWVAT | Blocks checks dated after the current month |
-| **Collection Receipt**<br>Apply Clearing Date | Clearing Date | `101010100` Cash in Bank (deposit bank) | `101010100` Cash in Bank (general) | Reclassifies cash onto the deposit bank account |
-| **Collection Receipt**<br>Cost of Money (late deposit) | Deposit Date | `201010200` AP - Commission Payable<br>`201030210–201030250` EWT Payable | `503010100–503010400` COGS - Commission | Only on Sales Invoices deposited after due date with commission |
-| **Provisional Receipt**<br>Post | Posting Date | `101010100` Cash in Bank (general)<br>`101060400` CWT / `101060600` CWVAT | Category Credit Account | Tagged to Company, Employee, or Bank Account per category |
-| **Provisional Receipt**<br>Apply Clearing Date | Clearing Date | `101010100` Cash in Bank (deposit bank) | `101010100` Cash in Bank (general) | Moves cash to the deposit bank account |
-| **Debit Memo**<br>FM Approve & Post | Transaction Date | SI: `101020100` AR-Trade Receivable<br>SV: `101020500` AR-Non Trade Receivable<br>`101020200` CWT / `101020300` CWVAT | `401010100–401010400` Sales or Service Revenue<br>`201030100` Vat - Output | Increases customer receivable |
-| **Credit Memo**<br>FM Approve & Post | Transaction Date | `401010100–401010400` Sales or Service Revenue<br>`201030100` Vat - Output | SI: `101020100` AR-Trade Receivable<br>SV: `101020500` AR-Non Trade Receivable<br>`101020200` CWT / `101020300` CWVAT | Exact mirror of Debit Memo; reduces customer receivable |
+*Important:* Because both the account number and account title are copied onto each GL line at posting time, renaming
+an account in the Chart of Accounts later does not change already-posted entries.
 
-### Accounts Payable and Journal triggers
+## When each document fills the GL — the trigger map
 
-| Document & Event | GL Date | Debit | Credit | Conditions / Notes |
-|---|---|---|---|---|
-| **ATL / Purchase Order**<br>Post | — | *(No GL written)* | *(No GL written)* | Locks the PO/ATL only |
-| **Receiving Report**<br>Auto-Created / Post | Lifting Date | `101040100–101040500` Inventory<br>`101060200` Vat - Input | `201010100` Accounts Payables - Trade<br>`201030210–201030250` EWT Payable | Auto-created already Posted on DR lifting date |
-| **Purchase Order**<br>OM Price Approval | RR/DR Date (or 1st of open month) | Incremental Inventory + Input VAT<br>Incremental COGS | Incremental AP-Trade + EWT<br>Incremental Inventory | Reversed if price drops; applies to already-posted RRs |
-| **Trade Check Voucher**<br>Post (Supplier / Comm. / Hauler) | CV Date | `201010100` AP-Trade<br>`201010200` AP-Commission Payable<br>`201010300` AP-Hauling Payable | `101010100` Cash in Bank (deposit bank)<br>`101060100` Advances to Suppliers (if applied) | Supplier, commissionee, or hauler sub-account |
-| **Non-Trade Invoice**<br>Post (Non-Payroll) | Invoice Date | Expense / Asset accounts (net of VAT)<br>`101060200` Vat - Input | `201020200` AP - Non-Trade<br>`201030210–201030240` EWT Payable | Supplier sub-account on AP; BIR on EWT |
-| **Non-Trade Invoice**<br>Post (Payroll) | Invoice Date | Payroll expense debit lines | Payroll & government remittance payables (`201030300`, `201030520–201030540`) | Skips approval; starts For Posting |
-| **Non-Trade Payment CV**<br>Post | Payment Date | `201020200` AP - Non-Trade (or Payroll payable) | `101010100` Cash in Bank (bank account) | Marks fully settled invoices Paid |
-| **Advance CV — Employee**<br>Post | Payment Date | `101020400` Advances to Employees | `101010100` Cash in Bank (bank account) | Status becomes Unliquidated; Liquidate writes no GL |
-| **Advance CV — Supplier**<br>Post | Payment Date | `101060100` Advances to Suppliers | `101010100` Cash in Bank (bank account)<br>`201030210–201030250` EWT (Trade suppliers only) | Status becomes Posted |
-| **Journal Voucher**<br>Post | JV Date | User-defined debit lines | User-defined credit lines | Must balance; flagged accruals auto-reverse on Monthly Closure |
-| **Disbursement**<br>DCP / DCR Dates | — | *(No GL written)* | *(No GL written)* | DCR locks the CV against Unpost |
+*(Note: **Customer Order Slips**, **Sales Invoices**, **Authority to Load**, **Purchase Order posting**, and
+**Disbursement DCP/DCR dates** write no General Ledger entries on their own. Fuel sales and costs are booked on the
+Delivery Receipt and Receiving Report.)*
+
+### Delivery Receipt
+
+| GL Event / Trigger | Debit | Credit | Conditions |
+|---|---|---|---|
+| **Sale booked**<br>(at Mark As Delivered) | AR–Trade | | *including cash-on-delivery sales; tagged to the customer* |
+| | AR–CWT | | *only if EWT withheld* |
+| | AR–CWV | | *only if WVAT withheld* |
+| | | Sales – [Product] | |
+| | | Output VAT | *only if vatable* |
+| **COGS booked**<br>(at Mark As Delivered) | COGS – [Product] | | |
+| | | Inventory – [Product] | |
+| **Freight Cost booked**<br>(at Mark As Delivered) | COGS – Freight – [Product] | | *only if DR carries freight or ECC* |
+| | VAT–Input | | *only if hauler is vatable* |
+| | | AP – Hauling Payable | *tagged to the hauler* |
+| | | EWT Payable | *only if hauler is withheld* |
+| **Commission booked**<br>(at Mark As Delivered) | COGS – Commission – [Product] | | *only if COS has a commissionee* |
+| | | AP – Commission Payable | *tagged to the commissionee* |
+| | | EWT Payable | *only if commissionee is withheld* |
+
+### Service Invoice
+
+| GL Event / Trigger | Debit | Credit | Conditions |
+|---|---|---|---|
+| **Service Invoice (Transaction Fee) — Post** | Reversal of every original DR + RR line (Dr ↔ Cr swapped) | | *dated month-end of each original entry* |
+| **Service Invoice — Post** | AR–Trade | | *tagged to the customer* |
+| | AR–CWT | | *only if EWT withheld* |
+| | AR–CWV | | *only if WVAT withheld* |
+| | | Current Service Sales | *service period is current or earlier* |
+| | | Unearned Service Income | *service period is in the future* |
+| | | Output VAT | *only if vatable* |
+| **Future period transfer** | Unearned Service Income | Current Service Sales | *dated in the future service period* |
+
+### Collection Receipt
+
+| GL Event / Trigger | Debit | Credit | Conditions |
+|---|---|---|---|
+| **Post CR** | Cash in Bank (general) | | *cash + check + manager's check* |
+| | CWT | | *only if EWT withheld* |
+| | CWV | | *only if WVAT withheld* |
+| | | AR–Trade | *tagged to the customer* |
+| | | AR–CWT | *only if EWT withheld* |
+| | | AR–CWV | *only if WVAT withheld* |
+| **Apply Clearing Date** | Cash in Bank (deposit bank) | | *dated on clearing date* |
+| | | Cash in Bank (general) | |
+| **Apply Clearing Date — Cost of Money** | AP – Commission Payable | | *only on Sales Invoices deposited after due date AND DR has commission* |
+| | EWT Payable | | *only if commissionee is withheld* |
+| | | COGS – Commission | |
+
+### Provisional Receipt
+
+| GL Event / Trigger | Debit | Credit | Conditions |
+|---|---|---|---|
+| **Post PR** | Cash in Bank (general) | | *cash + check + manager's check* |
+| | CWT | | *only if EWT withheld* |
+| | CWV | | *only if WVAT withheld* |
+| | | Category Credit Account | *per selected Collection Category & tag* |
+| **Apply Clearing Date** | Cash in Bank (deposit bank) | | *dated on clearing date* |
+| | | Cash in Bank (general) | |
+
+### Debit Memo / Credit Memo
+
+| GL Event / Trigger | Debit | Credit | Conditions |
+|---|---|---|---|
+| **Debit Memo — FM Approve & Post** | AR–Trade *(Sales Invoice)*<br>AR–Non-Trade *(Service Invoice)* | | *net of EWT/WVAT; tagged to the customer* |
+| | AR–CWT | | *only if EWT* |
+| | AR–CWV | | *only if WVAT* |
+| | | Sales / Service Sales | |
+| | | Output VAT | *only if vatable* |
+| **Credit Memo — FM Approve & Post** | Sales / Service Sales | | *exact mirror of Debit Memo* |
+| | Output VAT | | *only if vatable* |
+| | | AR–Trade *(Sales Invoice)*<br>AR–Non-Trade *(Service Invoice)* | *net of EWT/WVAT; tagged to the customer* |
+| | | AR–CWT | *only if EWT* |
+| | | AR–CWV | *only if WVAT* |
+
+### ATL / Purchase Order / Receiving Report
+
+| GL Event / Trigger | Debit | Credit | Conditions |
+|---|---|---|---|
+| **RR auto-created from DR lifting date**<br>*(already Posted)* | Inventory – [Product] | | *net of VAT* |
+| | Input VAT | | *only if supplier is vatable* |
+| | | AP – Trade | *tagged to the supplier* |
+| | | EWT Payable | *mapped by supplier's tax %* |
+| **PO — OM Price Approval** | Cost adjustment on posted RRs (Inventory, Input VAT, COGS) | AP – Trade, EWT Payable, Inventory | *reversed if price dropped; dated 1st of open month if period is locked* |
+
+### Check Voucher — Trade
+
+| GL Event / Trigger | Debit | Credit | Conditions |
+|---|---|---|---|
+| **Post CV**<br>*(Supplier / Commission / Hauler)* | AP – Trade *(Supplier)*<br>AP – Commission Payable *(Commission)*<br>AP – Hauling Payable *(Hauler)* | | *depends on payment type; tagged to payee* |
+| | | Cash in Bank (bank account) | *check amount* |
+| | | Advances to Suppliers | *only if a supplier advance is applied* |
+
+### Check Voucher — Non-Trade (Invoice / Payment / Advance)
+
+| GL Event / Trigger | Debit | Credit | Conditions |
+|---|---|---|---|
+| **Non-Trade Invoice — Post** | Expense / Asset lines | | *net of VAT* |
+| | VAT–Input | | *if applicable* |
+| | | AP – Non-Trade | *tagged to the supplier* |
+| | | EWT Payable | *if applicable; tagged to BIR* |
+| **Payroll Invoice — Post** | Payroll expense lines | | *user-entered payroll entries* |
+| | | Payroll & government payables | *SSS, PhilHealth, Pag-IBIG, BIR, AP Non-Trade* |
+| **Payment CV — Post** | AP – Non-Trade / Payroll Payable | | *settles posted invoices* |
+| | | Cash in Bank (bank account) | |
+| **Advance CV — Employee Post** | Advances to Employees | | *status becomes Unliquidated; Liquidate writes no GL* |
+| | | Cash in Bank (bank account) | |
+| **Advance CV — Supplier Post** | Advances to Suppliers | | *gross advance amount* |
+| | | EWT Payable | *only for Trade suppliers (not Non-Trade)* |
+| | | Cash in Bank (bank account) | *net check amount* |
+
+### Journal Voucher
+
+| GL Event / Trigger | Debit | Credit | Conditions |
+|---|---|---|---|
+| **Post JV** | User-defined debit lines | User-defined credit lines | *must balance; flagged accruals auto-reverse on Monthly Closure* |
 
 ## Corrections and reversals
 
-- **Cancel:** Stops an unposted draft. Writes **no GL rows** (only reverts draft status and draft balance allocations).
-- **Unpost:** Requires an **open accounting period**. Removes the document's GL entries so it can be edited and
-  re-posted cleanly.
+- **Cancel:** Touches **no GL rows**—only reverts draft status and draft balance allocations.
+- **Unpost:** Requires an **open accounting period**. Removes the document's GL rows so re-posting writes them fresh.
 - **Void** (Admin only): Never deletes historical GL rows. Inserts mirror reversal rows dated **today** with Debit and
-  Credit swapped (*"Reversal of '...'"*) so both original and reversing lines remain visible and net to zero.
+  Credit swapped (*"Reversal of '...'"*) so both sides remain visible and net to zero.
 
 ## What consumes the General Ledger
 
@@ -74,6 +167,6 @@ All financial reporting aggregates this single General Ledger:
   posting status, headed with company branding.
 - **Trial Balance, Profit & Loss (Level One / PNL), Balance Sheet, and Statement of Retained Earnings:** Computed from
   GL balances grouped through each account's parent hierarchy (Balance Sheet vs. Profit & Loss). The Profit & Loss
-  Excel export displays both Month-to-Date (MTD) and Year-to-Date (YTD) figures.
+  Excel report shows both Month-to-Date (MTD) and Year-to-Date (YTD) amounts.
 - **Monthly Closure:** Validates that the month's books balance, computes monthly net income (NIBIT), and snapshots
   period-end account and sub-account balances.

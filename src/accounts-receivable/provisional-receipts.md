@@ -3,7 +3,9 @@
 A **Provisional Receipt (PR)** records a non-trade or miscellaneous collection that does not settle a Sales Invoice or
 Service Invoice—such as intercompany reimbursements, employee repayments, or categorized bank receipts.
 
-![Collection and Provisional Receipt banking flow: Create Receipt (Pending), Post Receipt (Posted), Add Deposit Info (Deposited), and Apply Clearing Date (Cleared), with a Returned Check branch requiring Redeposit before clearing.](images/collections-banking.svg)
+[![Provisional Receipt flowchart: Create PR with Category, optional/required Tag, and payment; Post PR to book Cash and Category Credit GL; Add Deposit Info; handle bounced check Return and Redeposit; Apply Clearing Date for bank clearing transfer GL.](images/flowchart-provisional-receipts.drawio.svg)](images/flowchart-provisional-receipts.drawio.svg)
+
+*Select the flowchart to open it at full size.*
 
 ## Prerequisites: Collection Categories
 

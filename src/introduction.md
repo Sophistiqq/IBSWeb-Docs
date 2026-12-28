@@ -1,30 +1,18 @@
 # IBS Documentation and Manual
 
 This manual documents the **Accounts Receivable**, **Accounts Payable and Treasury**, and **General Ledger** workflows
-in **IBSWeb**. It follows the full Receivable → Payable → General Ledger cycle across fuel trading, service billing,
-collections, memos, non-trade payables, journal vouchers, and check disbursement tracking.
+in **IBS**. It follows the full business cycle—from customer order approval, fuel lifting, and delivery to customer
+billing, collection, vendor disbursement, and financial reporting.
 
-## What this manual covers
+## Overview of the business cycle
 
-- **Accounts Receivable:** [Customer Order Slip (COS)](accounts-receivable/customer-order-slip.md) →
-  [Delivery Receipt (DR)](accounts-receivable/delivery-receipt.md) →
-  [Sales and Service Invoices](accounts-receivable/invoices.md) →
-  [Collection Receipts](accounts-receivable/collections.md),
-  [Provisional Receipts](accounts-receivable/provisional-receipts.md), and
-  [Debit and Credit Memos](accounts-receivable/memos.md).
-- **Accounts Payable and Treasury:**
-  [Authority to Load and Purchase Orders](accounts-payable/atl-and-purchase-orders.md) →
-  [Receiving Reports](accounts-payable/receiving-reports.md) →
-  [Check Voucher — Trade](accounts-payable/check-voucher-trade.md),
-  [Check Voucher — Non-Trade](accounts-payable/check-voucher-nontrade.md),
-  [Journal Vouchers](accounts-payable/journal-vouchers.md), and
-  [Treasury Disbursement](accounts-payable/disbursement.md).
-- **The Books:** [General Ledger (GL)](accounting-and-reports/general-ledger.md) structure, posting trigger map across
-  every document, Cancel/Unpost/Void rules, and the financial reports fed by the GL.
+| Area | Workflow |
+|---|---|
+| **Accounts Receivable** | [Customer Order Slip (COS)](accounts-receivable/customer-order-slip.md)<br>↓<br>[Delivery Receipt (DR)](accounts-receivable/delivery-receipt.md)<br>↓<br>[Sales and Service Invoices](accounts-receivable/invoices.md)<br>↓<br>[Collection Receipts](accounts-receivable/collections.md), [Provisional Receipts](accounts-receivable/provisional-receipts.md), and [Debit & Credit Memos](accounts-receivable/memos.md) |
+| **Accounts Payable & Treasury** | [Authority to Load & Purchase Orders](accounts-payable/atl-and-purchase-orders.md)<br>↓<br>[Receiving Reports](accounts-payable/receiving-reports.md)<br>↓<br>[Check Voucher — Trade](accounts-payable/check-voucher-trade.md), [Check Voucher — Non-Trade](accounts-payable/check-voucher-nontrade.md), and [Journal Vouchers](accounts-payable/journal-vouchers.md)<br>↓<br>[Treasury Disbursement](accounts-payable/disbursement.md) |
+| **The Books** | [General Ledger (GL)](accounting-and-reports/general-ledger.md) and [Chart of Accounts](accounting-and-reports/chart-of-accounts.md) |
 
-## How to use the flowcharts
+## Reading the flowcharts
 
-Each operational chapter includes its workflow flowchart. Select any flowchart image to view it at full size. Available
-actions and approval buttons depend on your assigned role and department access in IBSWeb.
-
-This edition reflects **IBSWeb v5.7.4**, verified against the source code on **28 December 2026**.
+Every operational chapter starts with its decision flowchart. Select any diagram to open it at full size. Available
+menus and approval buttons depend on each user's assigned role and department access.

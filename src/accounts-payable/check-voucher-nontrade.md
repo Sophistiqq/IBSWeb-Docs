@@ -10,112 +10,86 @@ Payment** and **Advances**).
 
 ## Part 1 — Non-Trade Invoices
 
-Non-Trade Invoices share the `INV000000001` (Documented) / `INVU00000001` (Undocumented) numbering series and split
-into two menu items under **A. Payable → Check Voucher → Non-Trade → Invoice**:
+Open **A. Payable → Check Voucher → Non-Trade → Invoice** and choose **Non-Payroll** or **Payroll**:
 
 ### Non-Payroll Invoice (operating and supplier expenses)
 
-1. Open **Invoice → Non-Payroll** and click **New** (`CheckVoucherNonTradeInvoiceCreate` policy).
-2. Choose **Documented** or **Undocumented** (Undocumented requires answering whether another company documents it and
-   choosing an active Company if Yes).
-3. Select the non-trade **Supplier** (auto-fills Payee, Address, TIN, and pre-fills the supplier's default expense
-   account), enter **PO# / SI#**, **Transaction Date**, **Particulars**, and optional file attachment.
-4. Enter the **Accounting Entries** (Chart of Accounts lines with amounts and, where applicable, Customer, Supplier,
-   Company, or Bank Account sub-accounts). IBSWeb computes Input VAT and EWT lines automatically.
-5. Click **Create**. Status starts at **For Approval**.
-6. **Accounting Manager Approval** (`AccountingManager` or `Admin`): Opens the invoice and clicks **Approve** → status
-   moves to **For Posting**.
-   - *Note:* Editing a `For Posting` Non-Payroll invoice resets it back to **For Approval** and clears the prior
-     approval.
+1. Click **New** and choose **Documented** or **Undocumented** (Undocumented requires stating whether another company
+   documents it and selecting that active company if Yes).
+2. Select the non-trade **Supplier** (auto-fills Payee, Address, TIN, and default expense account), enter **PO# / SI#**,
+   **Transaction Date**, **Particulars**, and optional attachment.
+3. Enter the expense accounting lines (with Customer, Supplier, Company, or Bank Account sub-accounts where
+   applicable). IBS computes Input VAT and EWT lines automatically.
+4. Click **Create**. Status starts at **For Approval**.
+5. **Accounting Manager Approval** (Accounting Manager or Admin): Reviews and clicks **Approve** → status moves to
+   **For Posting**. *(Editing a For Posting Non-Payroll invoice returns it to For Approval.)*
 
 ### Payroll Invoice (wages, salaries, and government remittances)
 
-1. Open **Invoice → Payroll** and click **New** (`CheckVoucherNonTradePayrollInvoiceCreate` policy).
-2. Enter the payroll invoice details and debit/credit lines. Government payable lines—SSS (`201030540`), PhilHealth
-   (`201030530`), Pag-IBIG (`201030520`), BIR (`201030300`, `201030210`–`201030250`), and AP Non-Trade
-   (`201020200`)—map to their corresponding supplier sub-accounts so each payee can be settled separately.
+1. Open **Invoice → Payroll** and click **New**.
+2. Enter payroll details and debit/credit lines. Government remittances (SSS, PhilHealth, Pag-IBIG, BIR) and payroll
+   payables are tracked per payee so each remittance can be paid separately.
 3. Click **Create**. **Payroll invoices bypass Accounting Manager approval** and start directly at **For Posting**.
 
-### Posting a Non-Trade Invoice (Non-Payroll or Payroll)
+### Posting a Non-Trade Invoice
 
-Open the invoice's **Print** page and click **Post** (`CheckVoucherNonTradeInvoicePost` or
-`CheckVoucherNonTradePayrollInvoicePost` policy) in an open `CheckVoucher` period:
+Open **Print** and click **Post** in an open accounting period:
 
 - Status moves from **For Posting** to **For Payment**.
-- **GL entries written (`ModuleType = Disbursement`):**
-  - Non-Payroll: Dr selected expense/asset accounts (net of VAT) and VAT Input (`101060200`); Cr AP Non-Trade
-    (`201020200`, supplier sub-account) for net invoice payable and EWT Payable (`201030210`–`201030240`, BIR
-    sub-account).
-  - Payroll: Posts the balanced payroll debit/credit lines as entered.
-- **Unpost:** Requires an open period and is **blocked if any payment exists** against the invoice.
-- **Cancel / Void:** `Cancel` stops unposted drafts; `Void` (`Admin` only) reverses GL entries dated today.
+- Posts the expense, Input VAT, AP Non-Trade, and EWT Payable entries to the
+  [General Ledger](../accounting-and-reports/general-ledger.md).
+- **Unpost** requires an open period and is **blocked once any payment exists** against the invoice. **Cancel** stops
+  unposted drafts; **Void** (Admin only) reverses GL entries dated today.
 
 ---
 
 ## Part 2 — Non-Trade Payment and Advances
 
-Open **A. Payable → Check Voucher → Non-Trade → Payment** (`CVN000000001` Documented / `CVNU00000001` Undocumented).
-Click **New** to choose one of three flows:
+Open **A. Payable → Check Voucher → Non-Trade → Payment** and click **New** to choose one of three flows:
 
 ### 1. Payment against posted invoices
 
-Use `CheckVoucherNonTradePaymentCreate` to settle one or more `For Payment` Non-Trade or Payroll invoices:
-
 1. Select the **Supplier** (loads posted invoices with remaining balances).
-2. Tick one or more invoices and enter the amount to pay against each (partial payments are allowed; each amount cannot
-   exceed the remaining balance).
-   - **Matching documentation rule:** All selected invoices on one Payment CV must share the exact same **Document
-     Type** and **Undocumented-by-other-company** classification; the Payment CV inherits that classification
-     automatically.
+2. Tick one or more invoices and enter the amount to pay against each (partial payments are allowed). All selected
+   invoices on one Payment CV must share the same **Document Type** and **other-company documentation** classification.
 3. Enter **Bank**, **Check No.** (checked per bank against active CVs), **Check Date**, **Transaction Date**,
-   **Particulars**, and optional attachment, then click **Create** (`For Posting`).
-4. Open **Print** and click **Post** (`CheckVoucherNonTradePaymentPost`) in an open period:
-   - Status becomes **Posted**.
-   - Any invoice whose total posted payments reach its full `InvoiceAmount` automatically changes from **For Payment**
-     to **Paid**.
-   - **GL entries written (`ModuleType = Disbursement`):** Dr AP Non-Trade (`201020200`, or the payroll payable account,
-     supplier sub-account) / Cr Cash in Bank (`101010100`, bank sub-account).
+   **Particulars**, and optional attachment, then click **Create** (**For Posting**).
+4. Open **Print** and click **Post** in an open period:
+   - Status becomes **Posted**, fully settled invoices automatically change from **For Payment** to **Paid**, and IBS
+     posts **AP Non-Trade** against **Cash in Bank** in the General Ledger.
 
 ### 2. Advances to Employee
 
-Use **New → Advances to Employee** (`CheckVoucherNonTradePaymentCreateAdvancesToEmployee` policy) when releasing cash
-before expense receipts exist:
+Standalone cash advance released before expense receipts exist (no Non-Trade Invoice required):
 
-1. Choose Documented/Undocumented (with other-company classification if Undocumented), pick an active **Employee**
-   (from Suppliers with `Category = Employee`), and enter the amount, bank, check details, and particulars.
-2. Save (`For Posting`) and **Post** in an open period:
-   - Status moves to **Unliquidated** (not `Posted`).
-   - **GL entries written:** Dr **Advances to Officers & Employees** (`101020400`, employee sub-account) / Cr Cash in
-     Bank (`101010100`, bank sub-account). No VAT or EWT is recorded at advance release.
-3. **Liquidate:** When the employee submits receipts, click **Liquidate** (`CheckVoucherNonTradePaymentLiquidateAdvances`)
-   and enter the liquidation date → status becomes **Liquidated**.
-   - *Important:* Clicking **Liquidate** closes the advance status only—it writes **no GL entry**. Record the actual
-     expense accounts using a **Liquidation Journal Voucher** while the advance is `Unliquidated`. See
-     [Journal Vouchers](journal-vouchers.md).
+1. Choose **New → Advances to Employee**, select the document type (and other-company classification if Undocumented),
+   pick the **Employee**, and enter amount, bank, check details, and particulars.
+2. Save (**For Posting**) and **Post** in an open period:
+   - Status becomes **Unliquidated** and IBS posts **Advances to Employees** against **Cash in Bank**.
+3. **Expense accounting & closing:**
+   - While the advance is **Unliquidated**, record the actual expenses using a **Liquidation Journal Voucher** (see
+     [Journal Vouchers](journal-vouchers.md)).
+   - Once receipts are accounted for, open the advance CV and click **Liquidate** (entering the liquidation date) to
+     close its status to **Liquidated**. Clicking **Liquidate** updates status only and writes no GL entry.
 
 ### 3. Advances to Supplier
 
-Use **New → Advances to Supplier** (`CheckVoucherNonTradePaymentCreateAdvancesToSupplier` policy) for prepayments to
-trade or non-trade suppliers (`Category ≠ Employee`):
+Standalone prepayment to a trade or non-trade supplier (no Non-Trade Invoice required):
 
-1. Choose Documented/Undocumented, pick the **Supplier**, and enter the gross amount, bank, check details, and
-   particulars.
-   - **EWT rule:** For non-`Non-Trade` suppliers (such as Trade fuel suppliers), IBSWeb computes EWT from the supplier's
-     withholding percentage and sets `CheckAmount = Gross Amount − EWT`. For `Non-Trade` suppliers, no EWT is deducted
-     at advance time.
-2. Save (`For Posting`) and **Post** in an open period:
-   - Status moves directly to **Posted** (supplier advances do not use the employee `Unliquidated` / `Liquidated` flow).
-   - **GL entries written:** Dr **Advances to Supplier** (`101060100`, supplier sub-account) for gross amount / Cr
-     mapped EWT (if any) / Cr Cash in Bank (`101010100`, bank sub-account) for net check amount.
-   - Posted supplier advances can then be applied against [Trade Check Vouchers](check-voucher-trade.md).
+1. Choose **New → Advances to Supplier**, select the document type, pick the **Supplier**, and enter gross amount,
+   bank, check details, and particulars.
+   - For **Trade** suppliers, IBS deducts EWT based on the supplier's tax rate (Check Amount = Gross Amount − EWT). For
+     **Non-Trade** suppliers, no EWT is deducted at advance release.
+2. Save (**For Posting**) and **Post** in an open period:
+   - Status moves directly to **Posted** and posts **Advances to Suppliers** against **Cash in Bank** (and EWT if
+     applicable). Posted supplier advances can then be applied against [Trade Check Vouchers](check-voucher-trade.md).
 
 ## Corrections and next step
 
-- **Unpost** (`CheckVoucherNonTradePaymentUnpost`): Blocked if the `CheckVoucher` period is closed **or** if a **DCR
-  Date** has been recorded in Treasury Disbursement. Deletes GL entries, returns status to `For Posting`, and resets
-  paid linked invoices to `For Payment`.
-- **Cancel** (`CheckVoucherNonTradePaymentCancel`): Cancels a `For Posting` CV and restores linked invoice paid amounts.
-- **Void** (`Admin` only): Reverses GL entries dated today, restores linked invoice paid amounts, and sets status to
-  `Voided`.
+- **Unpost:** Blocked if the accounting period is closed **or** if a **DCR Date** is recorded in Treasury Disbursement.
+  Deletes GL entries, returns status to **For Posting**, and reverts paid invoices to **For Payment**.
+- **Cancel:** Cancels a **For Posting** CV and restores linked invoice balances.
+- **Void** (Admin only): Reverses GL entries dated today, restores linked invoice balances, and marks status
+  **Voided**.
 
 All posted Payment and Advance CVs continue to [Treasury Disbursement](disbursement.md).

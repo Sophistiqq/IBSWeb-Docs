@@ -2,7 +2,7 @@
 
 **Disbursement** is Treasury's check-tracking screen for all **posted payment and advance Check Vouchers**—covering
 Trade CVs (Supplier, Commission, Hauler), Non-Trade Payment CVs, and Employee/Supplier Advance CVs. Non-Trade Invoice
-CVs are excluded from the list because they are tracked automatically through the payment CV that settles them.
+CVs are excluded from the list because they inherit dates automatically from the payment CV that settles them.
 
 [![Disbursement check-tracking flowchart: Posted Trade and Non-Trade Payment/Advance CVs record DCP Date (Cash Position) first, then DCR Date (Cleared/Released, must be on or after DCP Date, locking the CV from Unpost).](images/flowchart-disbursement.drawio.svg)](images/flowchart-disbursement.drawio.svg)
 
@@ -10,41 +10,25 @@ CVs are excluded from the list because they are tracked automatically through th
 
 ## Open and filter the Disbursement queue
 
-Open **Treasury → Disbursement**. Each row shows the CV number, check number, payee, amount, **DCP Date**, and **DCR
-Date**.
-
-Use the status filters to focus on pending work:
-
-- **All:** Every posted non-invoicing Check Voucher.
-- **With DCP / Without DCP:** Track checks with or without a Cash Position date.
-- **With DCR / Without DCR:** Track checks that have or have not reached clearing/release completion.
+Open **Treasury → Disbursement**. Each row displays the CV number, check number, payee, amount, **DCP Date**, and
+**DCR Date**. Use the status filters (**All**, **With DCP Date**, **With DCR Date**, or **Without Dates**) to see which
+checks still need tracking.
 
 ## Record DCP Date and DCR Date (order matters)
 
-Disbursement tracks two dates in strict sequence:
+Disbursement records two dates in strict sequence:
 
-1. **Step 1 — Set DCP Date** (`DisbursementUpdateDcpDate` policy):
-   - Click **Set DCP Date** on the CV row and enter the **DCP (Cash Position)** date.
-   - **Important side effect:** Setting, changing, or clearing the DCP Date **automatically clears any existing DCR
-     Date** on that CV (so DCR must be re-entered if DCP changes).
-2. **Step 2 — Set DCR Date** (`DisbursementUpdateDcrDate` policy):
-   - Click **Set DCR Date** and enter the **DCR** date.
-   - **Two validation rules:**
-     1. DCR Date **cannot be set** unless a DCP Date already exists (`"Cannot update DCR date because DCP date is not
-        set."`).
-     2. DCR Date **cannot be earlier than** the DCP Date (`"DCR date cannot be earlier than DCP date."`).
+| Step | Action | Rule |
+|---|---|---|
+| **Step 1** | **Set DCP Date**<br>(Cash Position) | Must be recorded first.<br>Changing or clearing the DCP Date automatically clears any existing DCR Date. |
+| **Step 2** | **Set DCR Date**<br>(Cleared / Released) | Cannot be set before DCP Date exists.<br>Must be on or after the DCP Date. |
 
 ## Automatic effects of DCP and DCR dates
 
-- **Cascades to connected Non-Trade Invoices:** When a Non-Trade Payment CV settles one or more posted Non-Trade or
-  Payroll Invoices, updating DCP or DCR on the payment CV **automatically copies the same DCP and DCR dates to every
-  connected posted invoice** (and clears their DCR dates if DCP is changed). Treasury only needs to update the payment
-  CV once.
-- **Locks the CV against Unpost:** Once a **DCR Date** is recorded on a Trade CV or Non-Trade Payment/Advance CV,
-  **Unposting that CV is blocked** until Finance/Treasury clears the DCR Date first.
-- **Powers reporting:** The **Cleared Disbursement** report under **Report → A. Payable** filters posted non-invoicing
-  CVs by their `DCR Date` range.
-- **No GL impact:** Updating DCP or DCR writes no General Ledger entries, and period-lock enforcement on DCP/DCR date
-  updates is currently inactive.
-
-Every action on DCP and DCR writes a **Filpride Audit Trail** record including the count of connected invoices updated.
+- **Cascades to connected Non-Trade Invoices:** Updating DCP or DCR on a Non-Trade Payment CV automatically copies the
+  same dates onto every connected posted Non-Trade or Payroll Invoice. Treasury only enters the dates once.
+- **Locks the CV against Unpost:** Once a **DCR Date** is set on a Trade or Non-Trade Payment/Advance CV, unposting
+  that CV is blocked until Finance clears the DCR Date first.
+- **Drives Cleared Disbursement reporting:** The Cleared Disbursement report filters posted checks by their **DCR
+  Date**.
+- **No GL impact:** Recording DCP or DCR dates writes no General Ledger entries.

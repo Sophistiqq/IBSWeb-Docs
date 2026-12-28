@@ -23,3 +23,4 @@
 # The Books
 
 - [General Ledger (GL)](accounting-and-reports/general-ledger.md)
+- [Chart of Accounts](accounting-and-reports/chart-of-accounts.md)

@@ -3,9 +3,9 @@
 A **Journal Voucher (JV)** records accounting adjustments linked to a posted Check Voucher (`JV0000000001` Documented /
 `JVU000000001` Undocumented). Open **A. Payable → Journal Voucher** and click **New** to pick one of four JV types.
 
-[![Journal Voucher flowchart: Liquidation is approved by the Accounting Manager while Accrual, Amortization, and Reclass are approved by the Management Accounting Manager, then posted to the General Ledger.](images/flowchart-jv.png)](images/flowchart-jv.png)
+[![Journal Voucher flowchart: Create JV linked to a posted CV; Liquidation is approved by the Accounting or Management Accounting Manager while Accrual, Amortization (2–60 months), and Reclass are approved by the Management Accounting Manager, then posted to the General Ledger.](images/flowchart-jv.drawio.svg)](images/flowchart-jv.drawio.svg)
 
-*Select the flowchart to open it at full size. Note: Amortization supports **2 to 60 months** (`2, 3, 6, 12, 24, 36, 60`).*
+*Select the flowchart to open it at full size.*
 
 ## Four Journal Voucher types
 

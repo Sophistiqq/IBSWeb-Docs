@@ -5,7 +5,7 @@ approved **Customer Order Slip (COS)** and **Authority to Load (ATL)** on the re
 **Receiving Report (RR)** on the payable side—and it is the document that posts fuel sales, cost of goods sold,
 freight, and commission to the General Ledger.
 
-[![Delivery Receipt flowchart: Create DR, OM freight check, Record Lifting Date auto-generating RRs, Mark As Delivered posting Sales, Inventory, Freight, and Commission GL entries, plus COS/DR price, commission, and freight sub-processes.](images/flowchart-dr.png)](images/flowchart-dr.png)
+[![Delivery Receipt flowchart: Create DR, OM freight check, Record Lifting Date auto-generating RRs, Mark As Delivered posting Sales, Inventory, Freight, and Commission GL entries, plus COS/DR price, commission, and freight sub-processes.](images/flowchart-dr.drawio.svg)](images/flowchart-dr.drawio.svg)
 
 *Select the flowchart to open it at full size.*
 

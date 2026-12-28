@@ -3,7 +3,7 @@
 Fuel procurement starts with a **Purchase Order (PO)** to a supplier and an **Authority to Load (ATL)** that connects
 an approved Customer Order Slip's appointed POs to depot liftings.
 
-[![Purchase Order lifecycle flowchart: Create PO, Post PO with no GL yet, optional Close PO, Product Transfer to change depot, Update Supplier SO#, and transition to Supplier Change Price.](images/flowchart-po.png)](images/flowchart-po.png)
+[![Purchase Order lifecycle flowchart: Create PO, Post PO with no GL yet, optional Close PO, Product Transfer to change depot, Update Supplier SO#, and transition to Supplier Change Price.](images/flowchart-po.drawio.svg)](images/flowchart-po.drawio.svg)
 
 *Select the flowchart to open it at full size. See [Receiving Reports](receiving-reports.md) for the price-update and lifting continuation.*
 
@@ -81,7 +81,7 @@ appointed PO.
 An **Authority to Load (ATL)** authorizes a supplier at a depot to load fuel against one or more COS appointed-supplier
 allocations. ATLs write **no General Ledger entries**.
 
-[![Authority to Load flowchart: Book ATL to reserve COS unreserved volume, create ATL record, finalize COS when all unreserved quantity is used, and feed ATL# into DR lifting and auto-created RRs.](images/flowchart-atl.png)](images/flowchart-atl.png)
+[![Authority to Load flowchart: Book ATL to reserve COS unreserved volume, create ATL record, finalize COS when all unreserved quantity is used, proceed through COS OM and FM approval, and feed ATL# into DR lifting and auto-created RRs.](images/flowchart-atl.drawio.svg)](images/flowchart-atl.drawio.svg)
 
 *Select the flowchart to open it at full size.*
 

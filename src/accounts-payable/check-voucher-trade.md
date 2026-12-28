@@ -4,7 +4,7 @@ A **Trade Check Voucher (CV)** settles trade payables arising from fuel purchase
 freight. Open **A. Payable → Check Voucher → Trade** to create, review, and post Trade CVs (`CV0000000001` documented /
 `CVU000000001` undocumented).
 
-[![Trade Check Voucher flowchart: select Hauler (unpaid DR freight), Commission (unpaid DR commission), or Supplier (posted POs and unpaid RRs), create CV as For Posting, post CV to GL, and continue to Treasury Disbursement.](images/flowchart-cv-trade.png)](images/flowchart-cv-trade.png)
+[![Trade Check Voucher flowchart: select Hauler (unpaid DR freight), Commission (unpaid DR commission), or Supplier (posted POs and unpaid RRs), create CV as For Posting, post CV to GL, and continue to Treasury Disbursement.](images/flowchart-cv-trade.drawio.svg)](images/flowchart-cv-trade.drawio.svg)
 
 *Select the flowchart to open it at full size.*
 

@@ -4,9 +4,9 @@ The **Non-Trade** module covers operating expenses (rent, utilities, supplies, p
 advances to employees or suppliers. It separates billing (**Non-Trade Invoice**) from cash release (**Non-Trade
 Payment** and **Advances**).
 
-[![Non-Trade Check Voucher flowchart: Non-Payroll invoices go through Accounting Manager approval while Payroll invoices start at For Posting; Payment CVs settle posted invoices, while Employee Advances post to Unliquidated before Liquidate and JV Liquidation, and Supplier Advances post directly to Posted.](images/flowchart-cv-nontrade.png)](images/flowchart-cv-nontrade.png)
+[![Non-Trade Check Voucher flowchart: Non-Payroll invoices go through Accounting Manager approval while Payroll invoices start at For Posting; Payment CVs settle posted invoices, while standalone Cash Advances post to Posted (Supplier) or Unliquidated (Employee) before P8 Disbursement, P7 JV Liquidation, and Liquidate.](images/flowchart-cv-nontrade.drawio.svg)](images/flowchart-cv-nontrade.drawio.svg)
 
-*Select the flowchart to open it at full size. Note: Cash Advances are created directly from Non-Trade → Payment → New without requiring a prior Non-Trade Invoice.*
+*Select the flowchart to open it at full size.*
 
 ## Part 1 — Non-Trade Invoices
 

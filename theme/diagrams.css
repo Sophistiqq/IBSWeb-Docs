@@ -24,7 +24,6 @@
     overflow-wrap: anywhere;
 }
 
-.content img[src*="flowchart-"],
 .content img[src$=".svg"] {
     display: block;
     margin: 1.25rem auto;
@@ -33,14 +32,12 @@
     border-radius: 12px;
 }
 
-html.light .content img[src*="flowchart-"],
-html.rust .content img[src*="flowchart-"] {
+html.light .content img[src$=".svg"],
+html.rust .content img[src$=".svg"] {
     border: 1px solid #d8e1ea;
+    background-color: #ffffff;
 }
 
-html.navy .content img[src*="flowchart-"],
-html.coal .content img[src*="flowchart-"],
-html.ayu .content img[src*="flowchart-"],
 html.navy .content img[src$=".svg"],
 html.coal .content img[src$=".svg"],
 html.ayu .content img[src$=".svg"] {

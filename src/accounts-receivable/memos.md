@@ -8,9 +8,9 @@ replacement invoice:
 - **Credit Memo (CM):** The customer owes **less** (for example, a downward price adjustment, allowance, or return).
   Posting **decreases** the invoice balance.
 
-[![Debit Memo and Credit Memo flowchart: choose Debit Memo (increases balance) or Credit Memo (decreases balance), then route to Finance Manager approval and posting.](images/flowchart-memos.png)](images/flowchart-memos.png)
+[![Debit Memo and Credit Memo flowchart: choose Debit Memo (increases balance) or Credit Memo (decreases balance), then route to Finance Manager Approve and Post, which adjusts the invoice balance and posts GL entries.](images/flowchart-memos.drawio.svg)](images/flowchart-memos.drawio.svg)
 
-*Select the flowchart to open it at full size. Note: GL entries are written when the Finance Manager approves and posts the memo, not before approval.*
+*Select the flowchart to open it at full size.*
 
 ## 1. Create a Debit Memo or Credit Memo
 

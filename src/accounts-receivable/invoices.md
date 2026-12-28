@@ -3,7 +3,7 @@
 After a Delivery Receipt reaches **For Invoicing**—or when billing a standalone non-fuel service—you issue either a
 **Sales Invoice (SI)** for fuel sales or a **Service Invoice (SV)** for services (including Transaction Fees).
 
-[![Invoicing flowchart: Fuel sales use a Sales Invoice that marks the DR Invoiced with no extra GL; Service fees use a Service Invoice, with Transaction Fee reversing original DR and RR GL entries before booking service revenue.](images/flowchart-invoicing.png)](images/flowchart-invoicing.png)
+[![Invoicing flowchart: Fuel sales use a Sales Invoice that marks the DR Invoiced with no extra GL; Service fees use a Service Invoice, with Transaction Fee reversing original DR and RR GL entries before booking service revenue.](images/flowchart-invoicing.drawio.svg)](images/flowchart-invoicing.drawio.svg)
 
 *Select the flowchart to open it at full size.*
 

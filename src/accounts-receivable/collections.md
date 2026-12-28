@@ -4,9 +4,9 @@ A **Collection Receipt (CR)** records customer payment against one or more poste
 tracks withholding tax certificates, and follows the received funds through deposit, possible check return, and bank
 clearing.
 
-[![Collection Receipt flowchart: Create CR for single SI, multiple SIs, or Service Invoice, Post CR to book collection GL, Record Deposit, handle bounced check Return and Redeposit, Apply Clearing Date for bank deposit GL, and compute Cost of Money when delayed with commission.](images/flowchart-collections.png)](images/flowchart-collections.png)
+[![Collection Receipt flowchart: Create CR for single SI, multiple SIs, or Service Invoice (single or multiple SVs), Post CR to book collection GL, Record Deposit, handle bounced check Return and Redeposit, Apply Clearing Date for bank clearing transfer GL, and compute Cost of Money on delayed Sales Invoices with commission.](images/flowchart-collections.drawio.svg)](images/flowchart-collections.drawio.svg)
 
-*Select the flowchart to open it at full size. Note: IBSWeb also supports **Multiple Service Invoice** collections alongside the three branches shown.*
+*Select the flowchart to open it at full size.*
 
 ## 1. Choose the right collection mode
 

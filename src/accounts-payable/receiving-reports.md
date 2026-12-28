@@ -3,7 +3,7 @@
 A **Receiving Report (RR)** records fuel received from a supplier against a Purchase Order, adds the fuel to inventory,
 and creates the Accounts Payable liability in the General Ledger.
 
-[![PO Price Update and Receiving Report flowchart: optional supplier price update and OM approval posting cost adjustments, DR lifting auto-posting RR GL entries, editing RR supplier details, looping until fully received, and closing the PO.](images/flowchart-po-rr.png)](images/flowchart-po-rr.png)
+[![PO Price Update and Receiving Report flowchart: optional supplier price update and OM approval posting cost adjustments when posted RRs exist, DR lifting auto-posting RR GL entries, editing RR supplier details including WC#, looping until fully received, and closing the PO.](images/flowchart-po-rr.drawio.svg)](images/flowchart-po-rr.drawio.svg)
 
 *Select the flowchart to open it at full size.*
 

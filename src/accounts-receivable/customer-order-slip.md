@@ -4,7 +4,7 @@ The **Customer Order Slip (COS)** is the starting point of every fuel sale. It r
 volume, agreed selling price, freight, commission, and supporting documents, then routes the order through commercial,
 supply, operations, and finance approvals before delivery can begin.
 
-[![Customer Order Slip flowchart: Create COS, Marketing approval, CNC Manager approval, Appoint or Reappoint Supplier, Book ATL, OM approval, and FM approval to For DR.](images/flowchart-cos.png)](images/flowchart-cos.png)
+[![Customer Order Slip flowchart: Create COS, Marketing approval, CNC Manager approval, Appoint or Reappoint Supplier, Book ATL, OM approval, and FM approval to For DR.](images/flowchart-cos.drawio.svg)](images/flowchart-cos.drawio.svg)
 
 *Select the flowchart to open it at full size.*
 

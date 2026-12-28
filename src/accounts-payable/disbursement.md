@@ -4,9 +4,9 @@
 Trade CVs (Supplier, Commission, Hauler), Non-Trade Payment CVs, and Employee/Supplier Advance CVs. Non-Trade Invoice
 CVs are excluded from the list because they are tracked automatically through the payment CV that settles them.
 
-[![Disbursement check-tracking flowchart: Posted Trade and Non-Trade Payment/Advance CVs record DCP Date first, then DCR Date (must be on or after DCP Date) to complete tracking.](images/flowchart-disbursement.png)](images/flowchart-disbursement.png)
+[![Disbursement check-tracking flowchart: Posted Trade and Non-Trade Payment/Advance CVs record DCP Date (Cash Position) first, then DCR Date (Cleared/Released, must be on or after DCP Date, locking the CV from Unpost).](images/flowchart-disbursement.drawio.svg)](images/flowchart-disbursement.drawio.svg)
 
-*Select the flowchart to open it at full size. Note: In IBSWeb terminology, **DCP** tracks Cash Position and **DCR** tracks check clearing/release (`DCR Date ≥ DCP Date`).*
+*Select the flowchart to open it at full size.*
 
 ## Open and filter the Disbursement queue
 
